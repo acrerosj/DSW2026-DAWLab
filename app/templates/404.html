@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Recurso No Encontrado (404){% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 30px; background-color: #f1f5f9; color: #334155; border-radius: 6px;">
+    <h1>404 - Equipo o Página No Encontrada</h1>
+    <p>El recurso que solicitas no figura en el catálogo oficial del laboratorio.</p>
+    <p><a href="{{ url_for('public.mostrar_catalogo') }}">Volver al catálogo del laboratorio</a></p>
+</div>
+{% endblock %}

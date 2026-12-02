@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Perfil de Usuario - DAW-Lab{% endblock %}
+
+{% block content %}
+<h2>Credencial de Acceso DAW-Lab</h2>
+<div style="border: 1px solid #cbd5e1; padding: 18px; border-radius: 6px; max-width: 440px; background: #f8fafc;">
+    <p><strong>Nº de Credencial:</strong> {{ current_user.id }}</p>
+    <p><strong>Usuario:</strong> {{ current_user.username }}</p>
+    <p><strong>Correo:</strong> {{ current_user.email }}</p>
+    <p><strong>Rol en el Laboratorio:</strong> {{ current_user.rol | upper }}</p>
+</div>
+{% endblock %}

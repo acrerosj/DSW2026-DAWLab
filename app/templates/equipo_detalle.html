@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Ficha Técnica: {{ equipo.nombre }}{% endblock %}
+
+{% block content %}
+<h2>{{ equipo.nombre }} <span class="badge-codigo">{{ equipo.codigo }}</span></h2>
+<p><strong>ID Interno:</strong> {{ equipo.id }}</p>
+<p><strong>Categoría:</strong> {{ equipo.categoria }}</p>
+<p><strong>Puntos de Fianza:</strong> {{ equipo.puntos_fianza }} puntos</p>
+<p><strong>Unidades en Stock:</strong> {{ equipo.stock }}</p>
+<p><strong>Estado:</strong> {{ "Activo para préstamo" if equipo.activo else "Inactivo / Mantenimiento" }}</p>
+
+{% if equipo.imagen %}
+    <p><img src="{{ url_for('static', filename='img/uploads/' + equipo.imagen) }}" width="220" alt="{{ equipo.nombre }}" style="border-radius: 6px;"></p>
+{% endif %}
+
+<p><a href="{{ url_for('public.mostrar_catalogo') }}">&larr; Volver al catálogo del laboratorio</a></p>
+{% endblock %}

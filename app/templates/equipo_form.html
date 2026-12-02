@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<h2>{{ titulo }}</h2>
+
+<form action="" method="post" enctype="multipart/form-data" novalidate>
+    {{ form.hidden_tag() }}
+
+    <div style="margin-bottom: 12px;">
+        {{ form.nombre.label }}<br>
+        {{ form.nombre(size=45) }}<br>
+        {% for error in form.nombre.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div style="margin-bottom: 12px;">
+        {{ form.codigo.label }}<br>
+        {{ form.codigo(size=20) }}<br>
+        {% for error in form.codigo.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div style="margin-bottom: 12px;">
+        {{ form.categoria.label }}<br>
+        {{ form.categoria() }}<br>
+        {% for error in form.categoria.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div style="margin-bottom: 12px;">
+        {{ form.puntos_fianza.label }}<br>
+        {{ form.puntos_fianza() }}<br>
+        {% for error in form.puntos_fianza.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div style="margin-bottom: 12px;">
+        {{ form.stock.label }}<br>
+        {{ form.stock() }}<br>
+        {% for error in form.stock.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div style="margin-bottom: 12px;">
+        {{ form.activo() }} {{ form.activo.label }}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form.archivo_imagen.label }}<br>
+        {% if equipo and equipo.imagen %}
+            <small>Imagen actual: {{ equipo.imagen }}</small><br>
+        {% endif %}
+        {{ form.archivo_imagen() }}<br>
+        {% for error in form.archivo_imagen.errors %}
+            <span style="color: red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div>
+        {{ form.submit(class="btn btn-primary") }}
+        <a href="{{ url_for('public.mostrar_catalogo') }}" style="margin-left: 10px;">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Acceso Restringido (403){% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 30px; background-color: #fee2e2; color: #991b1b; border-radius: 6px;">
+    <h1>403 - Zona Exclusiva del Personal Técnico</h1>
+    <p>Tu cuenta actual (<strong>{{ current_user.username }}</strong>) tiene el rol de <strong>{{ current_user.rol }}</strong> y no dispone de permisos para gestionar el inventario del laboratorio.</p>
+    <p><a href="{{ url_for('public.mostrar_catalogo') }}">Volver al catálogo del laboratorio</a></p>
+</div>
+{% endblock %}

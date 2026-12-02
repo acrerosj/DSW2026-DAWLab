@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Mi Solicitud de Préstamo - DAW-Lab{% endblock %}
+
+{% block content %}
+<h1>Mi Solicitud de Préstamo</h1>
+
+{% if equipos %}
+<ul>
+    {% for equipo in equipos %}
+    <li style="margin-bottom: 12px;">
+        <span class="badge-codigo">{{ equipo.codigo }}</span>
+        <strong>{{ equipo.nombre }}</strong> ({{ equipo.categoria }}) — <strong>{{ equipo.puntos_fianza }} puntos</strong>
+        <form action="{{ url_for('public.quitar_de_prestamo', equipo_id=equipo.id) }}" method="post" style="display:inline; margin-left: 10px;">
+            <button type="submit" class="btn btn-danger">Quitar</button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
+
+<div style="background: #f1f5f9; padding: 16px; border-radius: 6px; margin-top: 18px;">
+    <p>Fianza total acumulada: <strong>{{ puntos_usados }} / 100 puntos</strong></p>
+    <p>Saldo de fianza disponible: <strong>{{ puntos_disponibles }} puntos</strong></p>
+
+    <form action="{{ url_for('public.confirmar_prestamo') }}" method="post" style="margin-top: 12px;">
+        <button type="submit" class="btn btn-success">Confirmar Solicitud de Préstamo</button>
+    </form>
+</div>
+{% else %}
+<p>No has añadido ningún equipo a tu solicitud de préstamo actual.</p>
+{% endif %}
+
+<p style="margin-top: 20px;">
+    <a href="{{ url_for('public.mostrar_catalogo') }}">&larr; Volver al catálogo del laboratorio</a>
+</p>
+{% endblock %}

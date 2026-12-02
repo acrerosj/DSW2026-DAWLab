@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Catálogo de Equipos - DAW-Lab{% endblock %}
+
+{% block content %}
+<h1>Catálogo de Equipamiento Tecnológico</h1>
+
+<div
+    style="margin-bottom: 15px; padding: 10px; background: #f1f5f9; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+    <div>
+        <span>Categoría: </span>
+        <a href="{{ url_for('public.guardar_filtro', categoria='Robótica') }}">🤖 Robótica</a> |
+        <a href="{{ url_for('public.guardar_filtro', categoria='Audio') }}">🎙️ Audio</a> |
+        <a href="{{ url_for('public.guardar_filtro', categoria='Redes') }}">🌐 Redes</a> |
+        <a href="{{ url_for('public.guardar_filtro', categoria='Todas') }}" style="color: #475569;">Todas</a>
+        {% if categoria_actual %}
+        | <strong>Filtro activo: {{ categoria_actual }}</strong>
+        {% endif %}
+    </div>
+
+    <form method="get" action="{{ url_for('public.mostrar_catalogo') }}">
+        <input type="text" name="q" value="{{ busqueda }}" placeholder="Buscar por nombre...">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
+</div>
+
+{% for equipo in lista_equipos %}
+<div class="card-equipo">
+    <div>
+        {% if equipo.imagen %}
+        <img src="{{ url_for('static', filename='img/uploads/' + equipo.imagen) }}" width="64" alt="{{ equipo.nombre }}"
+            style="vertical-align: middle; margin-right: 12px; border-radius: 4px;">
+        {% endif %}
+
+        <span class="badge-codigo">{{ equipo.codigo }}</span>
+        <a href="{{ url_for('public.ver_equipo', equipo_id=equipo.id) }}" style="margin-left: 6px;">
+            <strong>{{ equipo.nombre }}</strong>
+        </a>
+        <span>({{ equipo.categoria }})</span>
+        <span class="badge-fianza">{{ equipo.puntos_fianza }} pts</span>
+        <span class="badge-stock">Stock: {{ equipo.stock }}</span>
+
+        {% if equipo.activo %}
+        <span style="color: #16a34a; font-weight: bold; margin-left: 8px;">[Activo]</span>
+        {% else %}
+        <span style="color: #dc2626; font-weight: bold; margin-left: 8px;">[Inactivo]</span>
+        {% endif %}
+    </div>
+
+    <div>
+        {% if equipo.activo %}
+        <form action="{{ url_for('public.anadir_a_prestamo', equipo_id=equipo.id) }}" method="post"
+            style="display:inline;">
+            <button type="submit" class="btn btn-success">+ Solicitar</button>
+        </form>
+        {% endif %}
+
+        {% if current_user.is_authenticated and current_user.es_tecnico %}
+        <a href="{{ url_for('admin.editar_equipo', equipo_id=equipo.id) }}" class="btn btn-primary"
+            style="margin-left: 6px;">Editar</a>
+        <form action="{{ url_for('admin.cambiar_estado', equipo_id=equipo.id) }}" method="post"
+            style="display:inline; margin-left: 4px;">
+            <button type="submit" class="btn btn-warning">
+                {{ "Desactivar" if equipo.activo else "Activar" }}
+            </button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% else %}
+<p>No se encontraron equipos en el laboratorio con esos criterios.</p>
+{% endfor %}
+{% endblock %}
